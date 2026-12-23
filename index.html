@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OrbitDefense — Orbital Arcade Game</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hud">
+        <div class="brand">
+          <span class="dot"></span>
+          <h1>ORBIT DEFENSE</h1>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>SCORE</span><strong id="score">0</strong></div>
+          <div class="stat"><span>WAVE</span><strong id="wave">1</strong></div>
+          <div class="stat"><span>CORE HP</span><strong id="hp">5</strong></div>
+          <div class="stat"><span>BEST</span><strong id="best">0</strong></div>
+        </div>
+      </header>
+
+      <section class="arena-wrap">
+        <canvas id="arena" width="760" height="540"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="card">
+            <h2 id="overlay-title">DEFEND THE CORE</h2>
+            <p id="overlay-desc">
+              Rotate your orbital shield &amp; fire pulse bolts with <strong>Mouse</strong> or
+              <strong>A / D / Space</strong>. Intercept incoming asteroids before they strike the core.
+            </p>
+            <button id="start-btn" type="button">Launch Mission</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="controls">
+        <span>Move: Mouse / A, D / ←, →</span>
+        <span>Fire: Click / Space</span>
+        <span>Pause: P</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
