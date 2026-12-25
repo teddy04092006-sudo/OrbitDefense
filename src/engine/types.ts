@@ -49,6 +49,7 @@ export interface GameState {
   score: number;
   bestScore: number;
   wave: number;
+  combo: number;
   hp: number;
   maxHp: number;
   turretAngle: number;

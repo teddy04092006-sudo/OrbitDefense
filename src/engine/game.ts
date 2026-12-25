@@ -16,6 +16,7 @@ export function createInitialState(config: GameConfig = DEFAULT_CONFIG, bestScor
     score: 0,
     bestScore,
     wave: 1,
+    combo: 0,
     hp: config.initialHp,
     maxHp: config.initialHp,
     turretAngle: -Math.PI / 2,
@@ -171,7 +172,9 @@ export function stepGame(
         a.hp -= 1;
         if (a.hp <= 0) {
           removedAsteroids.add(a.id);
-          state.score += a.points;
+          state.combo += 1;
+          const comboBonus = Math.min(state.combo - 1, 5) * 5;
+          state.score += a.points + comboBonus;
           state.bestScore = Math.max(state.bestScore, state.score);
           emitBurst(state, a.x, a.y, '#38bdf8', 10);
         } else {
@@ -188,6 +191,7 @@ export function stepGame(
     const distToCore = Math.hypot(a.x - cx, a.y - cy);
     if (distToCore <= config.coreRadius + a.radius) {
       removedAsteroids.add(a.id);
+      state.combo = 0;
       state.hp = Math.max(0, state.hp - 1);
       emitBurst(state, a.x, a.y, '#f43f5e', 12);
       if (state.hp === 0) {

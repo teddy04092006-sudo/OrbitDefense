@@ -58,4 +58,27 @@ describe('OrbitDefense engine', () => {
     assert.equal(state.hp, 0);
     assert.equal(state.status, 'gameover');
   });
+
+  it('awards combo bonus on consecutive kills and resets combo on core hit', () => {
+    const state = startGame(createInitialState());
+    state.combo = 2;
+    state.turretAngle = 0;
+    fireProjectile(state);
+
+    const target = spawnAsteroid(state, DEFAULT_CONFIG, 0);
+    target.x = state.projectiles[0].x + 4;
+    target.y = state.projectiles[0].y;
+    target.hp = 1;
+    target.points = 10;
+
+    stepGame(state, 0.02, DEFAULT_CONFIG, false);
+    assert.equal(state.combo, 3);
+    assert.equal(state.score, 20); // 10 base + 10 combo bonus
+
+    const hitter = spawnAsteroid(state, DEFAULT_CONFIG, 0);
+    hitter.x = DEFAULT_CONFIG.width / 2;
+    hitter.y = DEFAULT_CONFIG.height / 2;
+    stepGame(state, 0.016, DEFAULT_CONFIG, false);
+    assert.equal(state.combo, 0);
+  });
 });
